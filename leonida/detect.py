@@ -346,7 +346,7 @@ def social_club_problem(folder: Path | str | None = None) -> str | None:
         return None
     where = str(folder)
     what = "isn't installed" if len(missing) == len(SOCIAL_CLUB_FILES) else f"is missing {', '.join(missing)}"
-    return (f"Rockstar's Social Club ({where}) {what}, so GTA may not start or may stay on its loading screen. If it doesn't start, open the "
+    return (f"Rockstar's Social Club ({where}) {what}, so GTA may not start or may hang while loading. If it doesn't start, open the "
             "Rockstar Games Launcher and let it finish its update (or reinstall Social Club from Rockstar), then "
             "try again.")
 
