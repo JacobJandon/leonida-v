@@ -44,14 +44,14 @@ def test_every_paid_mod_has_a_card_and_buy_opens_the_authors_page_outside_leonid
 
 def test_a_downloaded_file_and_a_wrong_one(make_win, dialogs, downloads):  # noqa: F811
     make_zip(downloads / "NaturalVision Enhanced 1.0.zip", {"Main Package/x.dll": "x"})
-    make_zip(downloads / "LWE fake.zip", {"x.txt": "x"})
+    make_zip(downloads / "LWE fake.zip", {"x.txt": "x"})   # no density folders: not the author's package
     win = make_win()
     cards = _tab(win)
     nve = cards["nve"]
     assert "Downloaded: ready" in labels(nve) and "Check and install" in nve.buttons
     assert "Your file: NaturalVision Enhanced 1.0.zip" in labels(nve)
-    lwe = cards["lwe"]                     # LWE's name with no content rules: named as its download
-    assert lwe.row.status == "downloaded" and "LWE fake.zip" in lwe.row.file
+    lwe = cards["lwe"]
+    assert lwe.row.status == "wrong file" and "density" in lwe.row.reason
 
 
 def test_ive_downloaded_it_copies_a_file_from_elsewhere_and_assigns_it(make_win, dialogs, tmp_path,  # noqa: F811

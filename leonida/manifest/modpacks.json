@@ -348,6 +348,24 @@
         "chinosounds"
       ],
       "description": "El chino's sound pack (Project VI's video). Replaces the game's weapon sounds; nothing clashes."
+    },
+    {
+      "id": "owner-realityv",
+      "name": "RealityV graphics",
+      "category": "owner-choices",
+      "mods": [
+        "realityv"
+      ],
+      "description": "New weather, clouds, light and water (BadassBaboon). Not from your videos: you added it on 29 Nov. One graphics mod at a time, so not with NVE."
+    },
+    {
+      "id": "owner-laroads",
+      "name": "Los Angeles roads",
+      "category": "owner-choices",
+      "mods": [
+        "laroads"
+      ],
+      "description": "Los Angeles style road textures (pablo, Nexus). Not from your videos: you added it on 29 Nov."
     }
   ],
   "packs": [

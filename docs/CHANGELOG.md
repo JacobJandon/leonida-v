@@ -2,10 +2,19 @@
 
 ## Unreleased
 
+### New
+- **LWE for Enhanced installs by itself**: Leonida applies the Low density `.oiv` packages of the author's Vanilla
+  Enhanced package (3.7.2) in the mods folder, logged and undoable. Its OpenIV `.bat` is never run. Not tried in game.
+- **RealityV** as a choice in the owner's pick (one graphics mod at a time: NVE wins). Not tried in game.
+- **Los-Angeles Road Enhanced** (pablo, Nexus) as a choice in the owner's pick. Not tried in game.
+- `.oiv` packages that add their pack to `dlclist.xml` with a `<text>` insert can be read; other `<text>` edits are
+  still refused.
+
 ### Fixed
 - **A play test never closes your game.** If GTA V is already running, or you start it while the play test prepares,
   it stops and starts or closes nothing (`leonida playtest --close-game` closes it first). On 27 Nov a play test
   closed the game the owner was playing.
+- Central Real-Life Traffic's Legacy package (v2.8) is refused on Enhanced.
 - The free 2022 LWE public release is no longer taken for the paid Enhanced build.
 - The Social Club message before a play test is a hint ("may not start"), not a claim that GTA can't start.
 

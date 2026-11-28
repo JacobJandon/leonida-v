@@ -2131,15 +2131,14 @@
         "*lively world expanison.oiv"
       ],
       "install": {
-        "method": "guided",
-        "steps": [
-          "Use the package's .oiv: in the OIV Package Installer (CodeWalker.OIVInstaller.exe) pick the folder with GTA5_Enhanced.exe and install it (its 'Generic' route).",
-          "Don't use its 'LWE Enhanced for Vanilla' mods folder: it replaces mods\\update\\update.rpf, and with it every other mod's changes (the HUD's packs, the walk-in shops, Map Updates).",
-          "Its page says it writes dlclist.xml: afterwards run `leonida check`; if a pack is missing from dlclist.xml, reinstall that mod's step.",
-          "Pick one density (Low, Medium or High); on a 16 GB PC start with Low."
+        "method": "rpf",
+        "rpf": [
+          {
+            "oiv": "LWE Enhanced - Low Density/*.oiv"
+          }
         ]
       },
-      "notes": "Fills the countryside with dense forests, bushes and new life (paid). Paid: livelyworldexpansion.com lists '$10 - Lively World Expansion for Enhanced Single Player' (plus $25 and $50 tiers), sold through Patreon (checked 2026-11-24). Free routes: the author publishes an official free 'Public Release' (0.2, Dec 2022) on gta5-mods (freeRoute freeEdition; Legacy era, untested on Enhanced). Choice for Enhanced: GTA V Remastered stays the free vegetation mod in the Showcase: newer, made for Enhanced, and not to be combined with LWE (both plant trees in the same places; Leonida gives them one 'vegetation' slot). Also in INTER's 'I Made GTA 5 Closest To GTA 6..' (youtu.be/OIpIGtGsk3Q, 13 Nov 2026, made on GTA 5 Enhanced); checked against the manifest on 2026-11-25. Buy and install (livelyworldexpansion.com/installation, read 2026-11-25): LEVEL 1 ($10 / month) gives the Enhanced single-player build ('Enhanced BETA' V3.7); needs Script Hook V and OpenRPF. Leonida keeps its install by hand until a real package is checked, because its 'Vanilla' route replaces the mods folder's update.rpf.",
+      "notes": "Fills the countryside with dense forests, bushes and new life (paid). Paid: livelyworldexpansion.com lists '$10 - Lively World Expansion for Enhanced Single Player' (plus $25 and $50 tiers), sold through Patreon (checked 2026-11-24). Free routes: the author publishes an official free 'Public Release' (0.2, Dec 2022) on gta5-mods (freeRoute freeEdition; Legacy era, untested on Enhanced). Choice for Enhanced: GTA V Remastered stays the free vegetation mod in the Showcase: newer, made for Enhanced, and not to be combined with LWE (both plant trees in the same places; Leonida gives them one 'vegetation' slot). Also in INTER's 'I Made GTA 5 Closest To GTA 6..' (youtu.be/OIpIGtGsk3Q, 13 Nov 2026, made on GTA 5 Enhanced); checked against the manifest on 2026-11-25. Buy and install (livelyworldexpansion.com/installation, read 2026-11-25): LEVEL 1 ($10 / month) gives the Enhanced single-player build ('Enhanced BETA' V3.7); needs Script Hook V and OpenRPF. Leonida keeps its install by hand until a real package is checked, because its 'Vanilla' route replaces the mods folder's update.rpf. Checked against a 'Vanilla Enhanced Package V3.7.2' (14 Jul 2026 build) on 2026-11-29: Low / Medium / High folders of five .oiv packages; Leonida applies the Low ones (least memory). Its z_OpenIV_Enhanced_Compatibility.bat (a fake GTA5.exe and an empty OpenIV.asi for OpenIV) isn't needed and is never run. Not tried in game yet; the pack names are the folder names.",
       "freeRoute": {
         "type": "freeEdition",
         "version": "Public Release 0.2 (Dec 2022)",
@@ -2168,19 +2167,42 @@
           "steps": [
             "Install NaturalVision Enhanced first.",
             "Copy the 'onigiri' folder from 'LWE for NaturalVision Enhanced' (the density you want: Low on 16 GB) into the game folder."
+          ],
+          "requireMembers": [
+            "*onigiri/*"
           ]
         }
       },
       "verify": [
         {
-          "kind": "files-logged",
-          "in": "files",
-          "note": "Leonida's file check of its install step"
+          "kind": "dlc",
+          "in": "game",
+          "name": "lwecitylow"
+        },
+        {
+          "kind": "dlc",
+          "in": "game",
+          "name": "lwedesertlow"
+        },
+        {
+          "kind": "dlc",
+          "in": "game",
+          "name": "lweforestlow"
+        },
+        {
+          "kind": "dlc",
+          "in": "game",
+          "name": "lwemountainslow"
+        },
+        {
+          "kind": "dlc",
+          "in": "game",
+          "name": "lweprops"
         }
       ],
-      "manual": {
-        "why": "paid: the package layout (its .oiv, density folders) has to be checked in a bought copy first"
-      }
+      "requireMembers": [
+        "*lwe enhanced - low density/*.oiv"
+      ]
     },
     {
       "id": "jasonlucia",
@@ -4229,7 +4251,7 @@
         "reason": "No free edition: the author's releases are paid. Third-party 'free' uploads are re-uploads and are never used.",
         "notes": "Was 'use the free All MP Vehicles in SP instead' until 2026-11-25; the owner wants no other mod offered as a stand-in. The free way to fill the streets with more varied cars is All MP Vehicles in SP (Core) with Resource Extensions' densities; GTA V Remastered adds props and vegetation."
       },
-      "notes": "Real-life cars in traffic and real-life places (paid). Real-life cars in traffic and real-life places (CentralMods). Paid: released on the author's Patreon (Traffic 2.9.1 and Environment 0.2 per forum posts; checked 2026-11-25); copies on Mega / PixelDrain / Google Drive are third-party re-uploads and aren't used. The GTA VI-Inspired HUD's Enhanced guide has a tested section for its 'Enhanced (for NVE)' builds. Seen in INTER's 'I Made GTA 5 Closest To GTA 6..' (youtu.be/OIpIGtGsk3Q, 13 Nov 2026, made on GTA 5 Enhanced). Buy: CentralMods Access ($10 / month); its download and install posts are members-only, so the install stays by hand from its own guide.",
+      "notes": "Real-life cars in traffic and real-life places (paid). Real-life cars in traffic and real-life places (CentralMods). Paid: released on the author's Patreon (Traffic 2.9.1 and Environment 0.2 per forum posts; checked 2026-11-25); copies on Mega / PixelDrain / Google Drive are third-party re-uploads and aren't used. The GTA VI-Inspired HUD's Enhanced guide has a tested section for its 'Enhanced (for NVE)' builds. Seen in INTER's 'I Made GTA 5 Closest To GTA 6..' (youtu.be/OIpIGtGsk3Q, 13 Nov 2026, made on GTA 5 Enhanced). Buy: CentralMods Access ($10 / month); its download and install posts are members-only, so the install stays by hand from its own guide. Checked 2026-11-29: the v2.8 package ('Single Player (Legacy 1.0.3899.0)', with an LSPDFR folder and its own gameconfig.xml) is for GTA V Legacy and is refused here.",
       "features": [
         "traffic-population"
       ],
@@ -4249,7 +4271,10 @@
       ],
       "manual": {
         "why": "paid: its download and install guide are members-only posts"
-      }
+      },
+      "rejectMembers": [
+        "*lspdfr compatibility/*"
+      ]
     },
     {
       "id": "libertysuspension",
@@ -4587,6 +4612,103 @@
           "kind": "script",
           "in": "files",
           "file": "scripts/LeonidaMenu.3.cs"
+        }
+      ]
+    },
+    {
+      "id": "realityv",
+      "order": 77,
+      "tier": "optional",
+      "layer": "Graphics",
+      "slot": "graphics",
+      "name": "RealityV (graphics)",
+      "author": "BadassBaboon",
+      "version": "3.3.1 (Enhanced)",
+      "source": "patreon",
+      "page": "https://www.patreon.com/badassbaboon",
+      "archive": [
+        "*RealityV*Enhanced*.7z",
+        "*RealityV*Enhanced*.zip",
+        "*RealityV*Enhanced*.rar"
+      ],
+      "requireMembers": [
+        "*main package/realityv.oiv"
+      ],
+      "install": {
+        "method": "rpf",
+        "rpf": [
+          {
+            "oiv": "Main Package/RealityV.oiv"
+          }
+        ]
+      },
+      "whenSelected": {
+        "nve": {
+          "skip": "Not with NaturalVision Enhanced: both replace the same weather, light and sky files, so only one graphics mod is installed."
+        }
+      },
+      "notes": "New weather, clouds, light and water. From the author's Patreon; DSOGaming reports the Enhanced build of 3.3 is free and the Legacy one is for Gold members. Checked against a 3.3.1 Enhanced package on 2026-11-29: one .oiv that replaces the timecycles, visualsettings.dat, weather and sky files in update.rpf and adds the DLC pack RV_envlights. Only the main package is installed, none of its optional add-ons. One graphics mod at a time (NVE, VisualV, ChromatiX do the same job). Names no game build; not tried in game yet.",
+      "features": [
+        "graphics-timecycle",
+        "sky"
+      ],
+      "verify": [
+        {
+          "kind": "dlc",
+          "in": "game",
+          "name": "RV_envlights"
+        }
+      ]
+    },
+    {
+      "id": "laroads",
+      "order": 78,
+      "tier": "optional",
+      "layer": "Graphics",
+      "name": "Los-Angeles Road Enhanced (road textures)",
+      "author": "pablo (pablogodx)",
+      "version": "1.0",
+      "source": "nexus-login",
+      "page": "https://www.nexusmods.com/gta5enhanced/mods/371",
+      "archive": [
+        "*Los-Angeles*Road*Enhanced*.zip",
+        "*Los*Angeles*Road*Enhanced*.zip",
+        "*LARoadsEnhanced*.zip"
+      ],
+      "requireMembers": [
+        "*laroadsenhanced/dlc.rpf"
+      ],
+      "install": {
+        "method": "rpf",
+        "files": [
+          {
+            "match": "LARoadsEnhanced",
+            "to": "mods\\update\\x64\\dlcpacks",
+            "type": "dir"
+          }
+        ],
+        "rpf": [
+          {
+            "archive": "update\\update.rpf",
+            "dlclist": "dlcpacks:/LARoadsEnhanced/"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "with": "fh6roads",
+          "message": "Los-Angeles Road Enhanced and Forza Horizon 6 Roads replace the same road textures: pick one."
+        }
+      ],
+      "notes": "Los Angeles style roads. The page: 'Replace default Road with my LA Road Enhanced Version' (1.0, 21 Jan 2026; read 2026-11-29). Checked against a download on 2026-11-29: one folder, LARoadsEnhanced/dlc.rpf, no readme; so the DLC-pack install (folder + dlclist.xml line) is read from the package, not from instructions. Names no game build; not tried in game yet. The pack name is the folder's name.",
+      "features": [
+        "road-textures"
+      ],
+      "verify": [
+        {
+          "kind": "dlc",
+          "in": "game",
+          "name": "LARoadsEnhanced"
         }
       ]
     }

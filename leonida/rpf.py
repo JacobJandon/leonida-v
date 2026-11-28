@@ -46,6 +46,7 @@ import fnmatch
 import json
 import logging
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -409,6 +410,8 @@ def parse_oiv(root: Path) -> Work:
                 archive_ops(c, aw, prefix + win(c.get("path", "")) + "\\")
             elif c.tag == "xml":
                 aw.ops.append({"op": "xml", "entry": prefix + win(c.get("path", "")), "edits": xml_edits(c, name)})
+            elif c.tag == "text" and win(prefix + c.get("path", "")).lower() == DLCLIST:
+                aw.ops.append({"op": "xml", "entry": DLCLIST, "edits": dlclist_text_edits(c, name)})
             elif c.tag in ("text", "defragmentation"):
                 raise RpfError(f"{name}: <{c.tag}> in assembly.xml is not supported yet")
 
@@ -425,6 +428,21 @@ def parse_oiv(root: Path) -> Work:
         elif c.tag == "xml":
             raise RpfError(f"{name}: <xml> outside an <archive> (a loose file) is not supported yet")
     return work
+
+
+def dlclist_text_edits(el: ET.Element, name: str) -> list[dict]:
+    """The one <text> edit supported: inserting dlcpacks lines into dlclist.xml (RealityV's .oiv does it that way).
+    Read as "add this item unless it's there", the same edit as a mods.json ``dlclist``."""
+    edits = []
+    for ins in el:
+        items = re.findall(r"<Item>\s*(dlcpacks:[^<>\"'\s]+)\s*</Item>", ins.text or "", re.I)
+        rest = re.sub(r"<Item>[^<]*</Item>", "", ins.text or "").strip()
+        if ins.tag != "insert" or not items or rest:
+            raise RpfError(f"{name}: <text> in assembly.xml is only supported for adding dlcpacks to dlclist.xml")
+        edits += [dlclist_edit(i) for i in items]
+    if not edits:
+        raise RpfError(f"{name}: an empty <text> in assembly.xml")
+    return edits
 
 
 def xml_edits(el: ET.Element, name: str) -> list[dict]:
