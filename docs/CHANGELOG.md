@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- **A play test never closes your game.** If GTA V is already running, or you start it while the play test prepares,
+  it stops and starts or closes nothing (`leonida playtest --close-game` closes it first). On 27 Nov a play test
+  closed the game the owner was playing.
+- The free 2022 LWE public release is no longer taken for the paid Enhanced build.
+- The Social Club message before a play test is a hint ("may not start"), not a claim that GTA can't start.
+
 ## 1.0.5 (2026-11-27)
 
 ### New

@@ -2127,6 +2127,9 @@
         "*LWE*.zip",
         "*Lively*World*.7z"
       ],
+      "rejectMembers": [
+        "*lively world expanison.oiv"
+      ],
       "install": {
         "method": "guided",
         "steps": [

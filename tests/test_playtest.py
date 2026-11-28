@@ -123,7 +123,7 @@ def test_passed(tmp_path, game):
     (game / "menyooLog.txt").write_text("old menyoo")
     fake = FakeGame(game, NORMAL, running=(P.GAME_EXE, P.LAUNCHER))
     seen = []
-    rep = run(s, fake, progress=seen.append)
+    rep = run(s, fake, progress=seen.append, close_running=True)
     assert rep.ok and rep.status == P.PASSED, rep.summary()
     assert fake.starts == [(game / "PlayGTAV.exe", game)]                     # the launcher, never GTA5_Enhanced.exe
     assert fake.kills[:2] == [P.GAME_EXE, P.LAUNCHER]                          # closed before the run
@@ -135,6 +135,28 @@ def test_passed(tmp_path, game):
     assert fake.procs == set()                                                  # closed afterwards
     assert any("Story mode loaded" in m for m in seen) and any("Closed the game" in m for m in seen)
     assert rep.notes == [] and rep.results
+
+
+def test_the_players_own_game_is_never_closed(tmp_path, game):
+    """2026-11-27: a play test closed the game the owner was playing."""
+    s = make_session(tmp_path, game)
+    (game / "ScriptHookV.log").write_text("the player's")
+    fake = FakeGame(game, NORMAL, running=(P.GAME_EXE, P.LAUNCHER))
+    rep = run(s, fake)
+    assert rep.status == P.BLOCKED and "already running" in rep.message
+    assert fake.kills == [] and fake.starts == [] and P.GAME_EXE in fake.procs
+    assert (game / "ScriptHookV.log").read_text() == "the player's"
+
+
+def test_a_game_started_during_the_preparation_is_not_closed(tmp_path, game, monkeypatch):
+    s = make_session(tmp_path, game)
+    (game / "ScriptHookV.log").write_text("old run")
+    fake = FakeGame(game, NORMAL)
+    real = P._move_old_logs
+    monkeypatch.setattr(P, "_move_old_logs", lambda *a: (real(*a), fake.procs.add(P.GAME_EXE))[0])
+    rep = run(s, fake)
+    assert rep.status == P.BLOCKED and fake.kills == [] and fake.starts == [] and P.GAME_EXE in fake.procs
+    assert (game / "ScriptHookV.log").read_text() == "old run"
 
 
 def test_keep_running(tmp_path, game):
@@ -183,7 +205,7 @@ def test_admin_game_blocks(tmp_path, game, monkeypatch):
     s = make_session(tmp_path, game)
     monkeypatch.setattr(P, "runasadmin_flag", lambda launcher: "HKCU")
     fake = FakeGame(game, NORMAL, running=(P.GAME_EXE,), deny_kill=True)
-    rep = run(s, fake)
+    rep = run(s, fake, close_running=True)
     assert rep.status == P.BLOCKED and "Close GTA yourself" in rep.message
     assert 'reg delete "HKCU\\Software\\Microsoft\\Windows NT\\CurrentVersion\\AppCompatFlags\\Layers"' in rep.message
     assert str(game / "PlayGTAV.exe") in rep.message and "Access is denied" in rep.evidence[0]
@@ -194,7 +216,7 @@ def test_kill_that_does_not_stick_blocks(tmp_path, game):
     s = make_session(tmp_path, game)
     fake = FakeGame(game, NORMAL, running=(P.GAME_EXE,))
     fake.kill = lambda name: (True, "SUCCESS")  # says yes, process stays
-    rep = run(s, fake, close_timeout=10)
+    rep = run(s, fake, close_timeout=10, close_running=True)
     assert rep.status == P.BLOCKED and "Close GTA yourself" in rep.message and fake.starts == []
 
 

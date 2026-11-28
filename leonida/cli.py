@@ -1170,6 +1170,8 @@ def cmd_playtest(ctx: Ctx) -> int:
     if getattr(ctx.args, "stress", None):
         extra.update(deep=True, probe_timeout=ctx.args.probe_timeout, stress=ctx.args.stress,
                      stress_minutes=ctx.args.stress_minutes)
+    if getattr(ctx.args, "close_game", False):
+        extra["close_running"] = True
     repeat = getattr(ctx.args, "repeat", 1) or 1
     progress = lambda msg: print(f"  {msg}", flush=True)  # noqa: E731
     if repeat > 1 and ctx.args.keep_running:
@@ -1604,6 +1606,9 @@ def build_parser() -> argparse.ArgumentParser:
                         "crashed, time to story mode, crash times, memory peaks")
     s.add_argument("--pause", type=float, default=20.0, metavar="S",
                    help="With --repeat: seconds to wait between the runs (default 20)")
+    s.add_argument("--close-game", action="store_true",
+                    help="Close a GTA V that is already running (unsaved progress is lost); otherwise the play test "
+                         "refuses to start")
     s.add_argument("--no-memory-check", action="store_true",
                    help="Don't stop to offer closing apps when free memory is low (it's still noted in the report)")
     s.set_defaults(fn=cmd_playtest)

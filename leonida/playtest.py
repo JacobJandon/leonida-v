@@ -55,6 +55,8 @@ from .logs import log_dir
 from .minidump import read_minidump
 
 log = logging.getLogger(__name__)
+ALREADY_RUNNING = ("GTA V is already running, so nothing was started or closed. Save and close it yourself, then run the "
+                   "play test again (`leonida playtest --close-game` closes it for you; unsaved progress is lost).")
 
 GAME_EXE = "GTA5_Enhanced.exe"
 LAUNCHER = "PlayGTAV.exe"
@@ -521,12 +523,13 @@ def playtest(session, timeout: float = 300.0, keep_running: bool = False,
              ops: ProcessOps | None = None, sleep: Callable[[float], None] = time.sleep,
              clock: Callable[[], float] = time.monotonic, mem: memwatch.NullMemory | None = None,
              sample_every: float = 2.0, exit_quiet: float = EXIT_QUIET,
-             dump_timeout: float = DUMP_TIMEOUT) -> PlaytestReport:
+             dump_timeout: float = DUMP_TIMEOUT, close_running: bool = False) -> PlaytestReport:
     """Start the game, wait for story mode (``timeout`` seconds from launch), read the mods' logs, close the game.
     See the module docstring. ``progress(message)`` is called for each step. ``deep``: also run the in-game probe.
     ``mem``: the memory measurements (default: Windows' own for a real run, none with a fake ``ops``).
     ``stress`` ("police" / "drive", implies ``deep``): after its checks the probe keeps the game busy for
-    ``stress_minutes`` (LeonidaProbe.cs), so a crash under load is caught with the usual evidence."""
+    ``stress_minutes`` (LeonidaProbe.cs), so a crash under load is caught with the usual evidence.
+    A game that is already running is the player's: the play test refuses (``close_running`` closes it first)."""
     from . import probe
 
     if stress:
@@ -544,7 +547,7 @@ def playtest(session, timeout: float = 300.0, keep_running: bool = False,
     try:
         rep = _playtest(session, timeout, keep_running, progress, deep, probe_timeout, settle, poll, launch_timeout,
                         close_timeout, ops, sleep, clock, watch, exit_quiet, dump_timeout, menu_timeout,
-                        stress or "", stress_minutes)
+                        stress or "", stress_minutes, close_running)
         rep.memory = watch.summary()
         save_report(session, rep)
         return rep
@@ -564,6 +567,17 @@ def _unique(path: Path) -> Path:
         n += 1
         cand = path.with_name(f"{path.stem}-{n}{path.suffix}")
     return cand
+
+
+def _restore_old_logs(game: Path, state: Path, moved: list[str]) -> None:
+    """Put the logs a refused play test had moved aside back (unless the game has written new ones)."""
+    for name in moved:
+        src = state / "playtest" / "previous" / name
+        if src.is_file() and not (game / name).exists():
+            try:
+                shutil.move(str(src), str(game / name))
+            except OSError:
+                log.warning("couldn't put %s back", name)
 
 
 def _wait_exited(ops, names, timeout: float, quiet: float, sleep, clock, poll: float, say) -> bool:
@@ -603,7 +617,7 @@ def save_report(session, rep: PlaytestReport) -> Path | None:
 def _playtest(session, timeout, keep_running, progress, deep, probe_timeout, settle, poll, launch_timeout,
               close_timeout, ops, sleep, clock, watch: memwatch.MemWatch, exit_quiet: float = EXIT_QUIET,
               dump_timeout: float = DUMP_TIMEOUT, menu_timeout: float = 240.0, stress: str = "",
-              stress_minutes: float = 0.0) -> PlaytestReport:
+              stress_minutes: float = 0.0, close_running: bool = False) -> PlaytestReport:
     from . import probe
 
     if ops is None and sys.platform != "win32":
@@ -638,6 +652,14 @@ def _playtest(session, timeout, keep_running, progress, deep, probe_timeout, set
     def handlers_running() -> bool:
         return any(ops.running(n) for n in CRASH_HANDLERS)
 
+    def players_game() -> PlaytestReport | None:
+        if close_running or not any(ops.running(n) for n in GAME_PROCESSES):
+            return None
+        return PlaytestReport(BLOCKED, ALREADY_RUNNING, timeline, notes=notes)
+
+    blocked = players_game()
+    if blocked:
+        return blocked
     # 1. close GTA (a crash dump still being written is waited for first), then wait until it has all exited
     was_running = [n for n in GAME_PROCESSES + CRASH_HANDLERS if ops.running(n)]
     if was_running:
@@ -696,6 +718,10 @@ def _playtest(session, timeout, keep_running, progress, deep, probe_timeout, set
         notes.append(sc_problem)
         say(f"Warning: {sc_problem}")
 
+    blocked = players_game()   # started by the player since the first look
+    if blocked:
+        _restore_old_logs(game, session.state, moved)
+        return blocked
     # 3. start like the desktop shortcut
     wall_start = time.time()
     try:
