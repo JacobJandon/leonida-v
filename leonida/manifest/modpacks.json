@@ -45,6 +45,11 @@
       "id": "owner-choices",
       "name": "Either / or",
       "description": "Other mods from your videos. Each one takes the place of a pack mod that does the same job, so the two never run together."
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "description": "Leonida Premium has no add-ons: one mod per job."
     }
   ],
   "addons": [
@@ -366,6 +371,15 @@
         "laroads"
       ],
       "description": "Los Angeles style road textures (pablo, Nexus). Not from your videos: you added it on 29 Nov."
+    },
+    {
+      "id": "owner-corefx",
+      "name": "CoreFX graphics",
+      "category": "owner-choices",
+      "mods": [
+        "corefx"
+      ],
+      "description": "A graphics overhaul (CRXHVRD), installed with its own installer. Not from your videos: you added it on 29 Nov. One graphics mod at a time: RealityV and NVE win."
     }
   ],
   "packs": [
@@ -577,6 +591,69 @@
         }
       ],
       "defaultVariant": "ram16"
+    },
+    {
+      "id": "premium",
+      "name": "Leonida Premium",
+      "description": "Only the paid mods from your videos, one per job: Lively World Expansion (world), ChromatiX (graphics) and the Jason + Lucia models, plus the tools they need. Buy each from its creator.",
+      "picture": "https://livelyworldexpansion.com/wp-content/uploads/2025/07/LWE_meta_image.png",
+      "base": [
+        "scripthookv",
+        "shvdne",
+        "directstoragefix",
+        "openrpf",
+        "resourceextensions",
+        "straighttostory",
+        "lwe",
+        "chromatix",
+        "jasonlucia",
+        "leonidamenu"
+      ],
+      "defaultAddons": [],
+      "categories": ["premium"],
+      "defaultVariant": "ram16",
+      "variants": [
+        {
+          "id": "ram16",
+          "name": "16 GB of RAM",
+          "description": "For PCs with 16 GB: Resource Extensions keeps the game's own streaming, car-model and ray-tracing memory budgets, and normal crowds. Looks the same on cards without ray tracing; on the owner's 16 GB PC the full pack loaded every time once about 6 GB was free.",
+          "settings": {
+            "resourceextensions": {
+              "ResourceExtensions.ini": {
+                "budget/StreamingMemoryBudget": "0",
+                "budget/VehicleModelBudget": "0",
+                "budget/BvhVertexArena": "0",
+                "world/LowPriorityProps": "0",
+                "decals/Persistence": "2",
+                "density/AmbientPeds": "1.00",
+                "density/ScenarioPeds": "1.00",
+                "density/AmbientVehicles": "1.00",
+                "density/ParkedVehicles": "1.00"
+              }
+            }
+          }
+        },
+        {
+          "id": "ram32",
+          "name": "32 GB of RAM",
+          "description": "For PCs with 32 GB or more: doubled streaming budgets, more car models at once, Resource Extensions' extra ray-tracing memory, and fuller streets (game build 1.0.1158.13 or newer).",
+          "settings": {
+            "resourceextensions": {
+              "ResourceExtensions.ini": {
+                "budget/StreamingMemoryBudget": "1",
+                "budget/VehicleModelBudget": "1",
+                "budget/BvhVertexArena": "1",
+                "world/LowPriorityProps": "0",
+                "decals/Persistence": "2",
+                "density/AmbientPeds": "1.50",
+                "density/ScenarioPeds": "1.50",
+                "density/AmbientVehicles": "1.25",
+                "density/ParkedVehicles": "1.50"
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

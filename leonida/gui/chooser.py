@@ -687,6 +687,9 @@ class ChoosePage(QWidget):
         c = s.pack_choice()
         if variant_id != self._effective_variant(c.pack, c.variant):
             self.switch(c.pack, c.addons, variant_id)
+        if self.window().isVisible() and not self.isVisible():  # picked in Settings: this page is built when shown
+            self._stale = True
+            return
         self.rebuild()
 
     def toggle_addon(self, addon_id: str, on: bool) -> None:

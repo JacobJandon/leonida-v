@@ -190,7 +190,8 @@ def test_modpacks_are_free_and_keep_the_profile_ids():
         assert m.default_pack == "core"   # the owner's own choice (owner-pick) lives in their State
         for pid, pack in m.packs.items():
             assert pack.name.startswith("Leonida") and pack.picture.startswith("https://"), (edition, pid)
-            assert not any(mod.is_paid for mod in m.resolve_pack(pid)), (edition, pid)
+            # Premium (owner's rule 2026-11-29) is the one pack made of paid mods
+            assert pid == "premium" or not any(mod.is_paid for mod in m.resolve_pack(pid)), (edition, pid)
             for cat, addons in m.addons_for(pid).items():
                 for a in addons:
                     paid = [mod.id for mod in m.resolve_pack(pid, addons=[a.id]) if mod.is_paid]

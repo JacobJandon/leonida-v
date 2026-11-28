@@ -2216,6 +2216,9 @@
       "page": "https://www.patreon.com/c/u10507693/shop",
       "image": "https://i.ytimg.com/vi/OIpIGtGsk3Q/maxresdefault.jpg",
       "archive": [
+        "*GTA*VI*Protagonist*Bundle*.zip",
+        "*GTA*VI*Protagonist*Bundle*.rar",
+        "*GTA*VI*Protagonist*Bundle*.7z",
         "*Jason*Lucia*.zip",
         "*Lucia*.zip"
       ],
@@ -4711,6 +4714,55 @@
           "name": "LARoadsEnhanced"
         }
       ]
+    },
+    {
+      "id": "corefx",
+      "order": 79,
+      "tier": "optional",
+      "layer": "Graphics",
+      "slot": "graphics",
+      "name": "CoreFX (graphics)",
+      "author": "CRXHVRD (CoreFX Dev)",
+      "version": "1.3.1 (Enhanced)",
+      "source": "patreon",
+      "page": "https://corefx.me/",
+      "archive": [
+        "*CoreFX*Enhanced*Singleplayer*.zip",
+        "*CoreFX*Enhanced*.zip"
+      ],
+      "requireMembers": [
+        "*corefx/corefx.oivs"
+      ],
+      "install": {
+        "method": "guided",
+        "steps": [
+          "Unpack the zip you got from CoreFX and read the author's guide: https://corefx.me/docs",
+          "Run CoreFX\\Install.bat from the unpacked folder. It opens the author's own installer (CodeWalker.OIVInstaller.exe) with the package loaded; pick your components there and install into the mods folder.",
+          "Leonida can't undo this step: to remove CoreFX use its own Uninstall.bat."
+        ]
+      },
+      "whenSelected": {
+        "nve": {
+          "skip": "Only one graphics mod is installed: NaturalVision Enhanced is chosen, and both replace the same weather, light and sky files."
+        },
+        "realityv": {
+          "skip": "Only one graphics mod is installed: RealityV is chosen, and both replace the same weather, light and sky files."
+        }
+      },
+      "notes": "A visual overhaul. From the CoreFX Patreon / corefx.me; its licence says most builds are free. It asks for the author's permission before being included in a modpack: the owner says the author gave it (29 Nov 2026). Leonida ships none of it and installs only your own copy with the author's installer. Package 1.3.1 Enhanced looked at on 2026-11-29 (CoreFX.oivs, Install.bat, OIVInstaller); requirements and game builds not checked; not tried in game.",
+      "features": [
+        "graphics-timecycle"
+      ],
+      "verify": [
+        {
+          "kind": "files-logged",
+          "in": "files",
+          "note": "Leonida's file check of its install step"
+        }
+      ],
+      "manual": {
+        "why": "its .oivs package is installed by the author's own installer"
+      }
     }
   ],
   "testedGameBuilds": [

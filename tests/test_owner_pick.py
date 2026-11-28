@@ -23,7 +23,7 @@ FROM_SOURCES = {
     # either/or and paid add-ons
     "libertysuspension", "libertydamage", "dlcpopgroups", "downtowncab", "fuelreloaded", "chinosounds",
     "nve", "drivevnve", "lwe", "jasonlucia",
-    "realityv", "laroads",   # added by the owner on 2026-11-29 (choices, not from the videos)
+    "realityv", "laroads", "corefx",   # added by the owner on 2026-11-29 (choices, not from the videos)
 }
 OUR_OWN_PICKS = {"visualv", "primerealismv", "maxedv", "aurav", "fh6roads", "ios26icons",
                  "allmpvehicles", "immersivecombat", "mapfixes", "bugstarfixes", "sourcemotion", "hud-fbicat", "hud",
@@ -46,7 +46,7 @@ def test_only_the_owners_sources_and_their_dependencies():
     base = {x.id for x in m.resolve_pack("owner-pick", addons=[])}
     assert base == DEPS | (FROM_SOURCES - {"libertysuspension", "libertydamage", "dlcpopgroups", "downtowncab",
                                            "fuelreloaded", "chinosounds", "nve", "drivevnve", "lwe", "jasonlucia",
-                                           "realityv", "laroads"})
+                                           "realityv", "laroads", "corefx"})
     every = {x.id for x in m.resolve_pack("owner-pick", addons=_every_addon(m))}
     assert every <= DEPS | FROM_SOURCES and not every & OUR_OWN_PICKS
     assert not any(x.is_paid for x in m.resolve_pack("owner-pick"))            # paid = add-ons you tick
@@ -75,6 +75,24 @@ def test_one_graphics_mod_nve_wins_over_realityv():
     assert "realityv" in _chosen(m, ["owner-realityv"], OLD)
     both = _chosen(m, ["owner-realityv", "owner-nve"], OLD)
     assert "nve" in both and "realityv" not in both
+
+
+def test_one_graphics_mod_corefx_gives_way():
+    m = load_manifest()
+    assert "corefx" in _chosen(m, ["owner-corefx"], OLD)
+    for other in ("realityv", "nve"):
+        both = _chosen(m, ["owner-corefx", f"owner-{other}"], OLD)
+        assert other in both and "corefx" not in both
+
+
+def test_premium_is_only_the_paid_mods_from_the_videos_one_per_job():
+    # owner's rule 2026-11-29: premium mods from the videos only, no alternatives, nothing that clashes
+    m = load_manifest()
+    mods = m.for_build(OLD).resolve_pack("premium")
+    assert {x.id for x in mods if x.is_paid} == {"lwe", "chromatix", "jasonlucia"}
+    assert {x.id for x in mods if not x.is_paid} <= DEPS and not any(m.addons_for("premium").values())
+    for x in mods:
+        assert sum(1 for y in mods if x.slot and y.slot == x.slot) <= 1, x.id
 
 
 def test_dlc_popgroups_needs_nve_and_kortz_cars():
