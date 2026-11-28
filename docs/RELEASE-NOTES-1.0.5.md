@@ -22,7 +22,7 @@ checks it against `SHA256SUMS.txt`, swaps it in after the app closes and keeps y
 ## Known limits
 
 - Story mode only. Before GTA Online, turn **Online-safe** on (*Manage*).
-- GTA needs Rockstar's Social Club to start, with or without mods; the Play test warns when it's missing files.
+- The Play test warns when Rockstar's Social Club folder is missing files. It's a hint: the game may still start.
 - Tested on game build 1.0.1013.20. Mods made for a newer build say so on their card.
 - The exe isn't code-signed yet, so Windows asks once (*More info → Run anyway*).
 

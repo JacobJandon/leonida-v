@@ -333,10 +333,9 @@ SOCIAL_CLUB_FILES = ("socialclub.dll", "libcef.dll", "resources.pak")
 
 
 def social_club_problem(folder: Path | str | None = None) -> str | None:
-    """Rockstar's Social Club, which every GTA V start needs (Steam, Epic and Rockstar copies alike), is missing
-    files, e.g. half-way through one of Rockstar's own updates: the game then sits on its loading screen or never
-    starts (seen on the owner's PC on 2026-11-27 after a restart: an empty Social Club folder, "Required file did not
-    exist: resources.pak"). None when it looks complete, or off Windows."""
+    """A hint when Rockstar's Social Club folder is missing or incomplete, which can keep GTA V from starting. Not a
+    block: on the owner's PC GTA reached story mode on 2026-11-27 with the folder missing. None when it looks
+    complete, or off Windows."""
     if folder is None:
         if sys.platform != "win32":
             return None
@@ -347,7 +346,7 @@ def social_club_problem(folder: Path | str | None = None) -> str | None:
         return None
     where = str(folder)
     what = "isn't installed" if len(missing) == len(SOCIAL_CLUB_FILES) else f"is missing {', '.join(missing)}"
-    return (f"Rockstar's Social Club ({where}) {what}, so GTA can't start or stays on its loading screen. Open the "
+    return (f"Rockstar's Social Club ({where}) {what}, so GTA may not start or may stay on its loading screen. If it doesn't start, open the "
             "Rockstar Games Launcher and let it finish its update (or reinstall Social Club from Rockstar), then "
             "try again.")
 

@@ -26,9 +26,12 @@ empty `%LOCALAPPDATA%\LeonidaV`).
 **Night 2026-11-27: v1.0.5 released: Pure GTA** (`leonida/puremode.py`; launcher button next to Play;
 `leonida pure [--back|--status|--no-launch]`): every mod out like Online-safe, the game starts, the mods come back when
 it closes / at the next Leonida start; Play brings them back first. On the owner's folder: 33 items out and back
-(mods-on). The game itself didn't start from PlayGTAV.exe (Social Club still missing; the owner starts it their own
-way, which Leonida doesn't support or touch). QA: doctor clean, verify clean after `settings apply` restored the five
-memory settings the game had reset (population/variety 0.8, HD streaming off, long shadows on).
+(mods-on). CORRECTION (28 Nov): an earlier version of this
+note said the game didn't start. It did: Social Club's log runs 19:14:46-19:16:49, inside the Pure GTA run; the test's
+first reading came at 181 s, after it had closed. Story mode without mods is not confirmed. CORRECTION: the QA (doctor, check, verify clean)
+ran while the pack was Core: the owner had switched to Core at 18:49 ("Use this pack", "Keep installed"), with the
+owner's-pick mods still installed. It says nothing about the owner's pick. `settings apply` rewrote five GTA settings;
+who changed them (the game, the owner or the pack switch) was not established.
 
 **Evening 2026-11-27: v1.0.4 released** (probe checks interiors in game, DLC names from each mod's `verify` when
 the RPF helper is missing, real play tests warn when Rockstar's Social Club is missing files). Suite 1473 passed,
@@ -37,7 +40,10 @@ CI green; the installed copy self-updated to 1.0.4 (State D:\Leonida\State) and 
 (873473), Up-n-Atom (29186), Vinewood Plaza 24/7 (871425), all ready, player back home, ~14 s; 17 DLC packs loaded,
 Drive V handling active. The one FAILED line (ResourceExtensions.log "from an earlier game start") came from the game
 already running when the play test began (the owner started it); Resource Extensions loaded (asiloader.log).
-Social Club's folder is still empty; Leonida doesn't help start GTA without it. GitHub: owner signs in later.
+CORRECTION: `C:\Program Files\Rockstar Games\Social Club` does not exist (errors were hidden and read as 'empty'), and no evidence was
+found that Rockstar's updater or the 16:19 setup.exe removed it. GTA reached story mode at 17:56 with it missing.
+The 17:54 play test also CLOSED the owner's own running game (17:59; it ended 18:02). Bug to fix: a play test must
+ask, or refuse, when the game is already running. GitHub: owner signs in later.
 
 **Next steps, in order:**
 1. (Done 17:58) Interior check verified in game. Optional: the play test could notice a game the user started
