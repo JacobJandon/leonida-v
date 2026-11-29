@@ -59,7 +59,7 @@ def test_variant_and_selection_values():
     assert [_val(w, "density/AmbientPeds") for w in new] == ["1.00", "1.50", "2.00"]
     assert not [w for w in perf + bal + ultra if w.key.startswith("density/")]
     assert [_val(w, "budget/BvhVertexArena") for w in (perf, bal, ultra)] == ["0", "0", "1"]
-    assert [_val(w, "MAIN/max_traffic_vehicles") for w in (perf, bal, ultra)] == [3, 3, 5]
+    assert not [w for w in perf if w.key == "MAIN/max_traffic_vehicles"]   # Showcase has Traffic V, not All MP Vehicles
     core = _wanted("enhanced", "core", None)
     assert _val(core, "ReloadKeyBinding") == "None"
     assert _val(_wanted("enhanced", "core", None, build=NEW), "density/AmbientPeds") == "1.00"

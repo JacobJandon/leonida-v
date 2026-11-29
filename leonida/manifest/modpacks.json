@@ -47,6 +47,11 @@
       "description": "Other mods from your videos. Each one takes the place of a pack mod that does the same job, so the two never run together."
     },
     {
+      "id": "showcase-paid",
+      "name": "Paid: buy to enable",
+      "description": "Tick one once you own it; Leonida never uses a re-upload."
+    },
+    {
       "id": "premium",
       "name": "Premium",
       "description": "Leonida Premium has no add-ons: one mod per job."
@@ -391,6 +396,15 @@
         "corefx"
       ],
       "description": "A graphics overhaul (CRXHVRD), installed with its own installer. Not from your videos: you added it on 29 Nov. One graphics mod at a time: RealityV and NVE win."
+    },
+    {
+      "id": "showcase-lwe",
+      "name": "Lively World Expansion (paid)",
+      "category": "showcase-paid",
+      "mods": [
+        "lwe"
+      ],
+      "description": "Dense forests and life in the countryside (LWE team's Patreon). It takes GTA V Remastered's place: both plant trees in the same spots."
     }
   ],
   "packs": [
@@ -416,14 +430,42 @@
       "id": "video-setup",
       "name": "Leonida Showcase (GTA VI)",
       "picture": "https://img.gta5-mods.com/q75/images/visualv/d1c5b5-new2.jpg",
-      "description": "Everything free that brings the game closest to GTA VI, including what Plus and Max had: GTA V Remastered, Map Updates, the walk-in shops, online and open-world interiors, street food, Benny's, ActionsV, camera flinch, first-person car camera, side jobs, vehicle fixes, fist fighting and weapon sounds.",
+      "description": "Everything free that brings the game closest to GTA VI, including what Plus and Max had: GTA V Remastered, Map Updates, the walk-in shops, online and open-world interiors, street food, Benny's, ActionsV, camera flinch, first-person car camera, side jobs, vehicle fixes, fist fighting and weapon sounds, Traffic V and Los Angeles roads. Lively World Expansion (paid) can be ticked.",
       "base": [
-        "@profile:video-setup",
+        "scripthookv",
+        "shvdne",
+        "directstoragefix",
+        "openrpf",
+        "resourceextensions",
+        "mapfixes",
+        "bugstarfixes",
+        "drivev",
+        "nextgeneuphoria",
+        "combatcamera",
+        "hud-geckomacabre",
+        "menyoo",
+        "straighttostory",
+        "lemonui",
+        "immersivecombat",
+        "enableallinteriors",
+        "jasonhouse",
+        "mapupdates",
+        "bennys",
+        "streetfood",
+        "cameraflinch",
         "openworldinteriors",
-        "chinosounds"
+        "actionsv",
+        "burgershot",
+        "upnatom",
+        "elgin247",
+        "vinewood247",
+        "gtavremastered",
+        "chinosounds",
+        "leonidamenu",
+        "trafficvfear",
+        "laroads"
       ],
       "defaultAddons": [
-        "roads",
         "first-person-car",
         "side-jobs",
         "loading-screens",
@@ -456,7 +498,8 @@
         "combat",
         "life",
         "characters",
-        "presentation"
+        "presentation",
+        "showcase-paid"
       ]
     },
     {

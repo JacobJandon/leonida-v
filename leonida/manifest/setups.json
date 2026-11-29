@@ -47,7 +47,6 @@
       "pack": "video-setup",
       "variant": "balanced",
       "addons": [
-        "roads",
         "first-person-car",
         "side-jobs",
         "loading-screens",
@@ -72,7 +71,6 @@
       "pack": "video-setup",
       "variant": "ultra",
       "addons": [
-        "roads",
         "first-person-car",
         "side-jobs",
         "loading-screens",

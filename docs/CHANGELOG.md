@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- **Showcase** uses Traffic V and the Los Angeles roads instead of All MP Vehicles and the FH6 roads (FH6 can still be
+  ticked; it replaces them), and offers Lively World Expansion (paid) as an add-on. Not tried in a game.
+
 ## 1.0.7 (2026-11-29)
 
 ### Changed

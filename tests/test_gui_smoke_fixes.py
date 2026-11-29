@@ -33,8 +33,8 @@ def test_addon_cards_the_pack_already_has_are_ticked_and_locked(make_win):  # no
     food = cards["street-food"]                  # in Showcase's base: part of the pack either way
     assert food.included and food.control.isChecked() and not food.control.isEnabled()
     assert "In this pack" in labels(food)
-    roads = cards["roads"]                       # a default add-on, not in the base: the user's choice
-    assert not roads.included and roads.control.isChecked() and roads.control.isEnabled()
+    icons = cards["phone-icons"]                 # a default add-on, not in the base: the user's choice
+    assert not icons.included and icons.control.isChecked() and icons.control.isEnabled()
     prime = cards["prime-realism"]
     assert not prime.included and not prime.control.isChecked() and prime.control.isEnabled()
 

@@ -197,7 +197,8 @@ def test_modpacks_are_free_and_keep_the_profile_ids():
             for cat, addons in m.addons_for(pid).items():
                 for a in addons:
                     paid = [mod.id for mod in m.resolve_pack(pid, addons=[a.id]) if mod.is_paid]
-                    assert not paid or (cat == "owner-paid" and pid == "owner-pick"), (edition, pid, a.id, paid)
+                    assert not paid or (cat == "owner-paid" and pid == "owner-pick") or (
+                        a.id == "showcase-lwe" and pid == "video-setup"), (edition, pid, a.id, paid)
         show = {x.id for x in m.resolve_pack("video-setup")}
         assert {"hud-geckomacabre", "burgershot"} <= show, edition
         assert ("visualv" in show) == (edition == "legacy"), edition   # Enhanced VisualV: grid lines on 1013.20
@@ -245,7 +246,7 @@ def test_visualv_is_out_where_it_draws_grid_lines(manifest):
     assert "grid" in old.mod("visualv").unsupported
     assert not manifest.for_build("1.0.1158.16").mod("visualv").unsupported
     show = {m.id for m in old.resolve_pack("video-setup")}
-    assert "fh6roads" in show and not show & {"visualv", "primerealismv", "maxedv", "aurav", "nve"}
+    assert "laroads" in show and not show & {"visualv", "primerealismv", "maxedv", "aurav", "nve"}
     assert all("visualv" not in p.default_addons for p in manifest.packs.values())
     assert "NaturalVision Lite" in manifest.mod("nve").notes and "runner-up" in manifest.mod("primerealismv").notes
 

@@ -22,3 +22,16 @@ def test_an_old_profile_becomes_showcase(tmp_path, game):
     s = Session(tmp_path / "st", game_dir=str(game))
     s.config.profile = "core-plus"
     assert s.pack_choice().pack == "video-setup"
+
+
+def test_showcase_one_road_and_one_traffic_mod():
+    from leonida.manifest import load_manifest
+
+    m = load_manifest()
+    ids = {x.id for x in m.resolve_pack("video-setup")}
+    assert {"trafficvfear", "laroads"} <= ids and not ids & {"allmpvehicles", "fh6roads"}
+    both = m.resolve_pack("video-setup", addons=["roads", "showcase-lwe"])
+    sel = {x.id for x in both}
+    kept = {x.id for x in (y.for_selection(sel) for y in both) if not x.not_needed}
+    assert "fh6roads" in kept and "laroads" not in kept      # ticking FH6 replaces the Los Angeles roads
+    assert "lwe" in kept and "gtavremastered" not in kept

@@ -3293,6 +3293,9 @@
           "archive": "mods/update/update.rpf",
           "entry": "x64/levels/gta5/popgroups.ymt"
         }
+      ],
+      "checks": [
+        "Drive downtown: newer DLC cars are in normal traffic."
       ]
     },
     {
@@ -4720,12 +4723,6 @@
           }
         ]
       },
-      "warnings": [
-        {
-          "with": "fh6roads",
-          "message": "Los-Angeles Road Enhanced and Forza Horizon 6 Roads replace the same road textures: pick one."
-        }
-      ],
       "notes": "Los Angeles style roads. The page: 'Replace default Road with my LA Road Enhanced Version' (1.0, 21 Jan 2026; read 2026-11-29). Checked against a download on 2026-11-29: one folder, LARoadsEnhanced/dlc.rpf, no readme; so the DLC-pack install (folder + dlclist.xml line) is read from the package, not from instructions. Names no game build; not tried in game yet. The pack name is the folder's name.",
       "features": [
         "road-textures"
@@ -4736,7 +4733,15 @@
           "in": "game",
           "name": "LARoadsEnhanced"
         }
-      ]
+      ],
+      "checks": [
+        "Compare a city street before and after: different asphalt and markings."
+      ],
+      "whenSelected": {
+        "fh6roads": {
+          "skip": "Forza Horizon 6 Roads was chosen instead: both replace the road textures."
+        }
+      }
     },
     {
       "id": "corefx",
