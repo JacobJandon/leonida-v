@@ -23,6 +23,15 @@ empty `%LOCALAPPDATA%\LeonidaV`).
 - Lesson: background test runs in the helper sessions froze overnight (≈22:05) and nobody noticed; run suites with
   `-o faulthandler_timeout=120` and check the process CPU before waiting on them.
 
+**29 Nov 2026, evening: Premium installed on the owner's PC** (owner's request; the owner tests it, Claude didn't start
+the game). Dev CLI steps 87-92: GTA V Remastered out, Jason's house / vehicle fixes / Burger Shot put back, LA roads,
+LWE 3.7.2 Low, RealityV (config `add: realityv`, `remove: chromatix` while ChromatiX isn't there; undo both when it is).
+File check: 1599 checked, 9 differences, all files the mods rewrite themselves. Order of the graphics test: RealityV
+first, then `leonida disable realityv` and CoreFX by its own installer (not undoable by Leonida). Burger Shot's
+`disabled` flag was stale (from the 26 Nov crash test), cleared. **Open bug:** LWE isn't automatic for anyone: the test
+place flags its `z_OpenIV_Enhanced_Compatibility.bat` (owner approved `--force-unsafe` here). `install` without `--only`
+stops when any pack file is missing. Deleting leftovers (GTA V Remastered zip, ...) waits for the owner's answer.
+
 **29 Nov 2026, later: v1.0.7 released.** Four Enhanced packs: Core 15, Showcase 39 (Plus and Max merged in;
 `session.MERGED_PACKS`), owner's pick 35, Premium 37 (the owner's pick + LWE, ChromatiX, Jason + Lucia, LA roads, weapon
 sounds). ActionsV moves to F11 next to ChromatiX. 1486 tests, CI checked. No new combination tried in a game.
@@ -32,7 +41,7 @@ job), LWE 3.7.2 Enhanced automatic (Low `.oiv`s), RealityV / Los-Angeles Road / 
 v2.8 (Legacy) and the 2022 LWE refused, a play test never closes a running game, Settings stall fixed. 1495 tests, CI
 green. **Not tried in a game:** every new mod and Premium; none names a game build. CoreFX's author permission is the
 owner's word. Still needed from the owner: ChromatiX V3.2 Enhanced `.oiv`, the Jason + Lucia bundle. Claude doesn't
-install into, start or test the game copy on this PC; the owner asked for no more looking into it.
+start the game or touch how it starts; installing mods is at the owner's request (29 Nov); no more looking into the copy.
 
 **Night 2026-11-27: v1.0.5 released: Pure GTA** (`leonida/puremode.py`; launcher button next to Play;
 `leonida pure [--back|--status|--no-launch]`): every mod out like Online-safe, the game starts, the mods come back when
