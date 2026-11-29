@@ -23,6 +23,9 @@ empty `%LOCALAPPDATA%\LeonidaV`).
 - Lesson: background test runs in the helper sessions froze overnight (≈22:05) and nobody noticed; run suites with
   `-o faulthandler_timeout=120` and check the process CPU before waiting on them.
 
+**29 Nov 2026, night: v1.0.8 released.** LWE's package no longer blocked; Showcase uses Traffic V + LA roads. 1497 tests
+passed, CI green, the installed launcher is 1.0.8.
+
 **29 Nov 2026, evening: Premium installed on the owner's PC** (owner's request; the owner tests it, Claude didn't start
 the game). Dev CLI steps 87-92: GTA V Remastered out, Jason's house / vehicle fixes / Burger Shot put back, LA roads,
 LWE 3.7.2 Low, RealityV (config `add: realityv`, `remove: chromatix` while ChromatiX isn't there; undo both when it is).
