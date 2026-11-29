@@ -79,6 +79,10 @@ their names can't (e.g. a Legacy build behind the same file name as the Enhanced
     any depth and "Legacy/*" only at the top. A downloaded file that fails is not matched or installed and is
     reported as "wrong edition/version of <mod>: <reason>". Both keys are also allowed in gameBuilds entries and
     whenSelected/whenMissing overrides (they replace the top-level lists).
+  "knownScripts": [{"member": "tools/x.bat", "sha256": "<64 hex>", "why": "..."}]
+    Scripts in the author's package that the install doesn't use and that were read by hand. The test place
+    (quarantine.py) doesn't block one whose whole path AND sha256 are exactly these; a changed script is blocked
+    again. Text scripts only (.bat .cmd .ps1 .vbs .js), never programs. They are never run. Bundled mods only.
   "pick": {"versionLabel": "21.8.2 Enhanced"}  which entry of the author's "All Versions" list to download (exact
   "pick": {"versionMatch": "(?i)enhanced"}     label, case-insensitive) or the first whose label matches the regex;
                                                exactly one of the two. Also allowed in gameBuilds entries.
@@ -135,6 +139,7 @@ from typing import Any
 
 TIERS = ("core", "optional", "alternative", "paid", "custom")  # custom: the user's own mods (custommods.py)
 METHODS = ("copy", "generic", "run", "guided", "rpf")
+KNOWN_SCRIPT_TYPES = (".bat", ".cmd", ".ps1", ".vbs", ".js")
 _BUILD_RE = re.compile(r"^\d+(\.\d+){1,3}$")
 # gameBuilds entry key -> Mod field it overrides
 _OVERRIDES = {
@@ -279,6 +284,8 @@ class Mod:
     # may (tells e.g. the Enhanced build from a Legacy one with the same file name). See the module docstring.
     require_members: tuple[str, ...] = ()
     reject_members: tuple[str, ...] = ()
+    # Scripts in the author's package, read by hand: [{"member", "sha256", "why"}] (see the module docstring).
+    known_scripts: tuple[dict, ...] = ()
     # Which entry of the author's "All Versions" list to download: {"versionLabel": ...} or {"versionMatch": ...}.
     pick: dict | None = None
     # Locked settings: [{"file", "format", "create", "keys": {path: rule}}] (see leonida/settings.py).
@@ -813,6 +820,23 @@ def _check_install(method: str, files: tuple, run: str | None, where: str, rpf: 
         raise ManifestError(f"{where}: method 'run' needs a 'run' file name")
 
 
+def _check_known_scripts(v: Any, where: str) -> tuple[dict, ...]:
+    if not isinstance(v, list) or not v:
+        raise ManifestError(f"{where}: 'knownScripts' must be a non-empty list")
+    out = []
+    for e in v:
+        if not isinstance(e, dict) or set(e) != {"member", "sha256", "why"} \
+                or not all(isinstance(x, str) and x.strip() for x in e.values()):
+            raise ManifestError(f"{where}: a 'knownScripts' entry needs exactly 'member', 'sha256' and 'why'")
+        if not e["member"].lower().endswith(KNOWN_SCRIPT_TYPES) or any(c in e["member"] for c in "*?[\\"):
+            raise ManifestError(f"{where}: 'knownScripts' member {e['member']!r} must be the full path of a text "
+                                f"script ({' '.join(KNOWN_SCRIPT_TYPES)}), no patterns")
+        if not re.fullmatch(r"[0-9a-f]{64}", e["sha256"]):
+            raise ManifestError(f"{where}: 'knownScripts' sha256 must be 64 lower-case hex digits")
+        out.append(dict(e))
+    return tuple(out)
+
+
 def _parse_override(key: str, v: Any, where: str) -> Any:
     """Validate one override value (gameBuilds entry or whenSelected/whenMissing) and convert it."""
     if key in ("page", "image"):
@@ -951,6 +975,7 @@ def _mod_from(raw: dict[str, Any]) -> Mod:
         free_route=_check_free_route(raw.get("freeRoute"), raw["id"]),
         require_members=_parse_override("requireMembers", raw["requireMembers"], where) if "requireMembers" in raw else (),
         reject_members=_parse_override("rejectMembers", raw["rejectMembers"], where) if "rejectMembers" in raw else (),
+        known_scripts=_check_known_scripts(raw["knownScripts"], where) if "knownScripts" in raw else (),
         pick=_check_pick(raw["pick"], where) if "pick" in raw else None,
         settings=_check_settings(raw["settings"], where) if "settings" in raw else (),
         min_game_build=lo,

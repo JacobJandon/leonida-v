@@ -2135,6 +2135,13 @@
       "rejectMembers": [
         "*lively world expanison.oiv"
       ],
+      "knownScripts": [
+        {
+          "member": "z_OpenIV_Enhanced_Compatibility.bat",
+          "sha256": "db16f2637f5cabcf9c261a0f775e33bb058c716760e1f8fa269a0761c205ea8f",
+          "why": "a helper for OpenIV: finds GTA5_Enhanced.exe, copies it as GTA5.exe and makes an empty OpenIV.asi"
+        }
+      ],
       "install": {
         "method": "rpf",
         "rpf": [

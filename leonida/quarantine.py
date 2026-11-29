@@ -6,7 +6,8 @@
   2. Static inspection, nothing is run: the archive's listing (zip / .oiv built in, 7z / rar via 7-Zip).
      Blocking flags ("flagged": never installed without ``--force-unsafe``):
        * a program or script (.exe .bat .cmd .ps1 .vbs .js .scr .com .msi) that the mod's manifest entry doesn't
-         expect (its copies, its ``run`` installer, its rpf sources), or a file named like ``x.zip.exe``;
+         expect (its copies, its ``run`` installer, its rpf sources), or a file named like ``x.zip.exe``. A text
+         script the manifest lists in ``knownScripts`` (read by hand; exact path and sha256) becomes a note instead;
        * absolute or ``..`` paths (they'd land outside the game folder), and password-protected archives.
      Notes (shown, not blocking): unexpected .dll files and archives inside the archive.
   3. Trial install (``leonida scan``): the mod is installed with the real Installer into a throwaway fake game built
@@ -32,6 +33,7 @@ import subprocess
 import tempfile
 import time
 import zipfile
+import zlib
 from dataclasses import asdict, dataclass, field
 from pathlib import Path, PurePosixPath
 
@@ -40,6 +42,7 @@ QUARANTINE_DIR = "_quarantine"
 DEFENDER_ENV = "LEONIDA_DEFENDER"   # path of MpCmdRun.exe (tests: a stub); "off" = no Defender
 OK, FLAGGED, QUARANTINED, NOT_SCANNED = "ok", "flagged", "quarantined", "not-scanned"
 LABELS = {OK: "scanned OK", FLAGGED: "flagged", QUARANTINED: "quarantined", NOT_SCANNED: "not scanned"}
+KNOWN_SCRIPT_MAX = 2**20            # a known script bigger than this isn't read (and stays blocked)
 PROGRAMS = (".exe", ".bat", ".cmd", ".ps1", ".vbs", ".js", ".scr", ".com", ".msi")
 LIBRARIES = (".dll",)
 ARCHIVES = (".zip", ".7z", ".rar")
@@ -214,6 +217,32 @@ def expected_members(mod, members: list[str], plan=None) -> set[str]:
     return exp
 
 
+def known_scripts(path: Path, mod) -> dict[str, str]:
+    """Members of a zip that are exactly the scripts the mod's ``knownScripts`` lists (path and sha256) -> why. Read
+    in memory, never extracted or run. A name that's in the zip more than once must match every time."""
+    known = {e["member"].lower(): e for e in getattr(mod, "known_scripts", ()) or ()}
+    path = Path(path)
+    if not known or path.suffix.lower() != ".zip":
+        return {}
+    good: dict[str, str] = {}
+    bad: set[str] = set()
+    try:
+        with zipfile.ZipFile(path) as zf:
+            for info in zf.infolist():
+                low = _norm(info.filename).lower()
+                e = known.get(low)
+                if e is None or info.is_dir():
+                    continue
+                if not info.flag_bits & 0x1 and info.file_size <= KNOWN_SCRIPT_MAX \
+                        and hashlib.sha256(zf.read(info)).hexdigest() == e["sha256"]:
+                    good[low] = e["why"]
+                else:
+                    bad.add(low)
+    except (OSError, zipfile.BadZipFile, NotImplementedError, RuntimeError, zlib.error):
+        return {}
+    return {n: why for n, why in good.items() if n not in bad}
+
+
 def inspect(path: Path, mod=None, plan=None, seven_zip: Path | None = None) -> tuple[list[str], list[str], list[str]]:
     """(flags, notes, outside) for a download, from its name and its archive listing."""
     path = Path(path)
@@ -238,6 +267,7 @@ def inspect(path: Path, mod=None, plan=None, seven_zip: Path | None = None) -> t
         return flags, notes, outside
     names = [_norm(m.name) for m in members]
     exp = expected_members(mod, names, plan)
+    known = known_scripts(path, mod)
     if any(m.encrypted for m in members):
         flags.append("password-protected: Leonida can't see what's inside")
     for m in names:
@@ -248,6 +278,9 @@ def inspect(path: Path, mod=None, plan=None, seven_zip: Path | None = None) -> t
             outside.append(m)
         if _double_ext(m):
             flags.append(f"{m}: a program hidden behind another extension")
+        elif suffix in PROGRAMS and low not in exp and low in known:
+            notes.append(f"{m}: a script the install doesn't use and never runs; it's the one that was read by hand "
+                         f"({known[low]})")
         elif suffix in PROGRAMS and low not in exp:
             flags.append(f"{m}: a program or script this mod's install doesn't use")
         elif suffix in LIBRARIES and low not in exp:
@@ -453,7 +486,10 @@ class TestPlace:
 
     def ensure(self, path: Path, mod=None, plan=None) -> ScanResult:
         """The cached result, or a fresh scan (Defender + inspection; the trial install is ``leonida scan``'s)."""
-        return self.cached(path) or self.scan(path, mod, plan)
+        r = self.cached(path)
+        if r is not None and r.status == FLAGGED and getattr(mod, "known_scripts", ()):
+            r = None  # flagged before the manifest knew the script: look again
+        return r or self.scan(path, mod, plan)
 
     def quarantine(self, path: Path, reason: str) -> Path:
         q = self.downloads / QUARANTINE_DIR

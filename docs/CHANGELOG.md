@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.8 (2026-11-29)
+
+### Fixed
+- **Lively World Expansion's package was blocked** by Leonida's test place ("a program or script this mod's install
+  doesn't use"), so it wasn't really automatic since 1.0.6. The one script in it was read and is accepted by its exact
+  path and SHA-256; it's never run, and a changed script or any other program is still blocked.
 
 ### Changed
 - **Showcase** uses Traffic V and the Los Angeles roads instead of All MP Vehicles and the FH6 roads (FH6 can still be

@@ -28,8 +28,8 @@ the game). Dev CLI steps 87-92: GTA V Remastered out, Jason's house / vehicle fi
 LWE 3.7.2 Low, RealityV (config `add: realityv`, `remove: chromatix` while ChromatiX isn't there; undo both when it is).
 File check: 1599 checked, 9 differences, all files the mods rewrite themselves. Order of the graphics test: RealityV
 first, then `leonida disable realityv` and CoreFX by its own installer (not undoable by Leonida). Burger Shot's
-`disabled` flag was stale (from the 26 Nov crash test), cleared. **Open bug:** LWE isn't automatic for anyone: the test
-place flags its `z_OpenIV_Enhanced_Compatibility.bat` (owner approved `--force-unsafe` here). `install` without `--only`
+`disabled` flag was stale (from the 26 Nov crash test), cleared. LWE's scan block is fixed in 1.0.8 (`knownScripts`: exact path + sha256).
+`install` without `--only`
 stops when any pack file is missing. Leftovers deleted for good on the owner's yes (GTA V Remastered zip too).
 
 **29 Nov 2026, later: v1.0.7 released.** Four Enhanced packs: Core 15, Showcase 39 (Plus and Max merged in;
