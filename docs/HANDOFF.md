@@ -23,6 +23,10 @@ empty `%LOCALAPPDATA%\LeonidaV`).
 - Lesson: background test runs in the helper sessions froze overnight (≈22:05) and nobody noticed; run suites with
   `-o faulthandler_timeout=120` and check the process CPU before waiting on them.
 
+**29 Nov 2026, later: v1.0.7 released.** Four Enhanced packs: Core 15, Showcase 39 (Plus and Max merged in;
+`session.MERGED_PACKS`), owner's pick 35, Premium 37 (the owner's pick + LWE, ChromatiX, Jason + Lucia, LA roads, weapon
+sounds). ActionsV moves to F11 next to ChromatiX. 1486 tests, CI checked. No new combination tried in a game.
+
 **29 Nov 2026: v1.0.6 released.** Leonida Premium (LWE, ChromatiX, Jason + Lucia; the paid mods from the videos, one per
 job), LWE 3.7.2 Enhanced automatic (Low `.oiv`s), RealityV / Los-Angeles Road / CoreFX as owner's-pick choices, Central
 v2.8 (Legacy) and the 2022 LWE refused, a play test never closes a running game, Settings stall fixed. 1495 tests, CI
