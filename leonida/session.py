@@ -40,6 +40,10 @@ def _off_on_build(m: Mod) -> Mod:
     return m
 
 
+# packs merged into another one (1.0.7): an old choice carries over
+MERGED_PACKS = {"core-plus": "video-setup", "max-rtx50": "video-setup"}
+
+
 class Session:
     """``manifest`` is resolved automatically for the game build (``Manifest.for_build``) and then for the user's
     selection (``Manifest.for_selection``: whenSelected/whenMissing values), so every mod list, match, check,
@@ -151,7 +155,12 @@ class Session:
         choice = self._choice_cache[1]
         if choice is not None and choice.pack in base.packs:
             return choice
+        if choice is not None and MERGED_PACKS.get(choice.pack) in base.packs:
+            new = base.packs[MERGED_PACKS[choice.pack]]
+            return PackChoice(new.id, choice.addons, choice.variant if choice.variant and new.variant(choice.variant)
+                              else "performance" if new.variant("performance") else None)
         old = self.config.profile
+        old = old if old in base.packs else MERGED_PACKS.get(old, old)
         return PackChoice(old if old in base.packs else (base.default_pack or base.default_profile))
 
     def choose_pack(self, pack_id: str, addons=None, variant: str | None = None) -> PackChoice:

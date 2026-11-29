@@ -1967,7 +1967,12 @@
           "in": "files",
           "path": "onigiri/common/data/handling.meta"
         }
-      ]
+      ],
+      "whenSelected": {
+        "libertydamage": {
+          "skip": "Not with GTA IV handling: Liberty Damage does the same job (car damage)."
+        }
+      }
     },
     {
       "id": "jasonhouse",
@@ -2581,6 +2586,9 @@
           "in": "files",
           "file": "scripts/OpenWorldInteriors.dll"
         }
+      ],
+      "checks": [
+        "Walk up to the story-mode buildings its page lists: their doors open."
       ]
     },
     {
@@ -2625,7 +2633,10 @@
           "keys": {
             "Input/MenuKey": {
               "value": "F7",
-              "why": "F10 is the GTA VI-Inspired HUD's key for reloading its settings (and Menyoo's with the old F8 HUD)"
+              "why": "F10 is the GTA VI-Inspired HUD's key for reloading its settings (and Menyoo's with the old F8 HUD)",
+              "whenSelected": {
+                "chromatix": "F11"
+              }
             }
           }
         }
@@ -2648,7 +2659,10 @@
           "in": "files",
           "file": "ActionsV.ini",
           "key": "Input/MenuKey",
-          "equals": "F7"
+          "equals": [
+            "F7",
+            "F11"
+          ]
         }
       ]
     },
@@ -3556,6 +3570,9 @@
           "in": "game",
           "name": "qolpack_g9"
         }
+      ],
+      "checks": [
+        "Look at the replaced cars in traffic (for example the Taxi): no missing parts or textures."
       ]
     },
     {
@@ -3791,6 +3808,9 @@
           "archive": "mods/update/update.rpf",
           "entry": "common/data/action/damages.meta"
         }
+      ],
+      "checks": [
+        "Punch someone: hits land harder than in the plain game."
       ]
     },
     {
@@ -4542,6 +4562,9 @@
           "in": "files",
           "path": "mods/x64/audio/sfx/RESIDENT.rpf"
         }
+      ],
+      "checks": [
+        "Fire a pistol and a rifle: both sound different from the plain game and shotguns aren't silent."
       ]
     },
     {

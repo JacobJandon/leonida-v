@@ -109,7 +109,7 @@
     {
       "mod": "actionsv",
       "action": "Actions menu",
-      "key": "F7",
+      "key": "F7", "whenSelected": {"chromatix": "F11"},
       "rebindable": true,
       "where": "ActionsV.ini [Input] MenuKey (Leonida sets F7; the author's default F10 reloads the HUD's settings)"
     },

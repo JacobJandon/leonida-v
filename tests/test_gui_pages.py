@@ -512,27 +512,16 @@ def test_choose_profile_switch_rebuilds_cards(make_win):
     s = win.session
     buttons = {b.property("pid"): b for b in page.group.buttons()}
     assert buttons["core"].isChecked()
-    assert not buttons["max-rtx50"].isEnabled()  # no RTX 50 GPU
-    assert "RTX 50-series" in buttons["max-rtx50"].toolTip()
+    assert set(buttons) == set(s.base_manifest.packs)
     assert not page.cards["immersivecombat"].control.isChecked()
     assert page.summary.text() == "<b>15</b> mods selected."  # Core's 14 mods + Leonida's in-game menu
     assert f"Game build: <b>{BUILD}</b>" in page.build_label.text()
-    buttons["core-plus"].click()
-    assert s.config.profile == "core-plus"
-    assert page.desc.text() == s.manifest.profile("core-plus").description
+    buttons["video-setup"].click()
+    assert s.config.profile == "video-setup"
+    assert page.desc.text() == s.base_manifest.packs["video-setup"].description
     assert page.cards["immersivecombat"].control.isChecked()
     assert page.summary.text() == f"<b>{len(s.mods())}</b> mods selected."
-    assert Session(state=s.state).config.profile == "core-plus"
-
-
-def test_choose_rtx50_gpu_enables_the_profile(make_win, monkeypatch):
-    monkeypatch.setenv("LEONIDA_FAKE_GPU", "NVIDIA GeForce RTX 5090")
-    win = make_win()
-    page = win.pages[2]
-    rb = next(b for b in page.group.buttons() if b.property("pid") == "max-rtx50")
-    assert rb.isEnabled()
-    labels = [lab.text() for lab in page.findChildren(QLabel)]
-    assert any("GPU: NVIDIA GeForce RTX 5090." in t for t in labels)
+    assert Session(state=s.state).config.profile == "video-setup"
 
 
 def test_choose_toggle_include_and_guards(make_win):

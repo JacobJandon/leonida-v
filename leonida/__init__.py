@@ -1,4 +1,4 @@
 """Leonida V - guided installer kit for a GTA VI-style GTA V Enhanced (story mode only)."""
 
-__version__ = "1.0.6"
+__version__ = "1.0.7"
 PACK_NAME = "Leonida V"

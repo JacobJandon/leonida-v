@@ -51,7 +51,7 @@ def test_browse_setups_shows_every_setup_with_needs_tests_and_the_best_marked(wi
     o16 = texts(cards["owner-16gb"])
     assert "Owner's pick · 16 GB" in o16 and "Tested on 1.0.1013.20" in o16
     assert any(t.startswith("Needs 12 GB RAM, 6 GB video memory") for t in o16)
-    assert any(" mods · Leonida (owner's pick) · 16 GB of RAM · 1 add-on" in t for t in o16)
+    assert any(" mods · Leonida (owner's pick) · 16 GB of RAM · 2 add-ons" in t for t in o16)
     rtx = texts(cards["showcase-rtx"])
     assert "Too much for this PC" in rtx and "Not play-tested yet" in rtx
     assert cards["owner-16gb"].use_btn.text() == "Use this setup" and cards["owner-16gb"].use_btn.isEnabled()
@@ -66,7 +66,7 @@ def test_use_this_setup_chooses_it_then_downloads_and_installs(win, dialogs, mon
     dialogs.answer = SB.Yes
     assert SP.use_setup(win, "owner-16gb") is True
     c = s.pack_choice()
-    assert (c.pack, c.variant, sorted(c.addons)) == ("owner-pick", "ram16", ["owner-gun-sounds"])
+    assert (c.pack, c.variant, sorted(c.addons)) == ("owner-pick", "ram16", ["owner-gun-sounds", "owner-laroads"])
     assert SU.chosen(s) == "owner-16gb"
     flow = win.setup_flow
     assert win.stack.currentWidget() is flow and flow.name == "download" and flow.auto_install

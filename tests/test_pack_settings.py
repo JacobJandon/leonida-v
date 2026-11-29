@@ -5,6 +5,7 @@ from __future__ import annotations
 import pytest
 
 from leonida import settings as S
+from leonida.checks import default_key
 from leonida.manifest import load_manifest
 
 OWNER_BUILD = {"enhanced": "1.0.1013.20", "legacy": "1.0.3725.0"}
@@ -64,7 +65,6 @@ def test_variant_and_selection_values():
     assert _val(_wanted("enhanced", "core", None, build=NEW), "density/AmbientPeds") == "1.00"
     assert _val(perf, "ReloadKeyBinding") == "Insert"            # Enable All Interiors is in the pack
     assert _val(core, "MAIN/blips") == 0 and _val(core, "Hitmarkers/Enabled") == "False"
-    assert _val(_wanted("enhanced", "max-rtx50", None, build=NEW), "density/AmbientPeds") == "2.00"
     # the owner's build has no Kortz Center Heist: Enable All Interiors' nine switches are locked off
     kortz = [w for w in perf if "TheKortzCenterHeist_" in w.key]
     assert len(kortz) == 9 and all(w.value == "False" for w in kortz)
@@ -86,10 +86,13 @@ def test_no_hotkey_clash_in_any_pack_with_every_add_on(edition):
     for pid in m.packs:
         every = [a.id for lst in m.addons_for(pid).values() for a in lst]
         sel = {x.id for x in m.resolve_pack(pid, addons=every)}
-        keys = [(k["key"], k["mod"]) for k in m.hotkeys if k["mod"] in sel]
+        keys = [(default_key(k, sel), k["mod"]) for k in m.hotkeys if k["mod"] in sel]
         dup = {k for k, _ in keys if sum(1 for kk, _ in keys if kk == k) > 1}
         assert not dup, (edition, pid, sorted(x for x in keys if x[0] in dup))
     assert {"F7"} == {w.value for w in S.wanted_for(m.mod("actionsv"))}
+    if edition == "enhanced":
+        moved = next(k for k in m.hotkeys if k["mod"] == "actionsv")   # ChromatiX's menu is F7
+        assert default_key(moved, {"actionsv"}) == "F7" and default_key(moved, {"actionsv", "chromatix"}) == "F11"
 
 
 def test_every_showcase_mod_has_in_game_checks():

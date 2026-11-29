@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.7 (2026-11-29)
+
+### Changed
+- **Six packs are now four on Enhanced: Core, Showcase, owner's pick and Premium.** Plus and Max are part of Showcase (an
+  old choice carries over); Max's one extra mod, which needs NVE, is a choice in the owner's pick.
+- **Premium is the full game**: the owner's pick with LWE, ChromatiX, the Jason + Lucia models, weapon sounds and Los
+  Angeles roads. With ChromatiX (F7) ActionsV's menu moves to F11.
+- **Showcase has more**: Open World Interiors, weapon sounds, vehicle fixes, fist fighting. The owner's pick has the Los
+  Angeles roads on by default. Two ready-made Premium setups. None of these combinations has been tried in a game.
+
 ## 1.0.6 (2026-11-29)
 
 ### New

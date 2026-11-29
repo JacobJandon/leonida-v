@@ -25,7 +25,7 @@ def _chosen(pid, build="1.0.1013.20", addons=None):
 
 def test_the_owners_pick_needs_no_hand_step():
     assert Z.hand_steps(_chosen("owner-pick")) == []
-    for pid in ("core", "core-plus", "video-setup"):
+    for pid in ("core", "video-setup"):
         assert Z.hand_steps(_chosen(pid)) == [], pid
 
 

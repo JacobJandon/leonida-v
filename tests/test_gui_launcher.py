@@ -35,8 +35,8 @@ def test_browse_shows_every_pack_and_filters(make_win, dialogs):  # noqa: F811
     assert b.pack_count.text() == f"{len(packs)} of {len(packs)} modpacks"
     tile = b.tiles[0]
     assert tile.info.pack.name in labels(tile) and any(t.endswith(" mods") for t in labels(tile))
-    b.gpu_only.setChecked(True)                    # the test PC has no RTX 50: Max is filtered out
-    assert "max-rtx50" not in [t.info.pack.id for t in b.tiles]
+    b.gpu_only.setChecked(True)
+    assert [t.info.pack.id for t in b.tiles] == packs   # no pack needs a certain card since Max was merged (1.0.7)
     b.gpu_only.setChecked(False)
     b.free_only.setChecked(True)
     assert all(not t.info.paid for t in b.tiles)

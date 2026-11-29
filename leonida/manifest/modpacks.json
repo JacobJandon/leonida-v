@@ -328,6 +328,17 @@
       "description": "DLC Vehicle Traffic Popgroups (INTER's video) needs NVE's onigiri folder, so this choice brings NVE (paid) with it. Replaces Traffic V. Game build 1.0.1158.13 or newer."
     },
     {
+      "id": "owner-deform",
+      "name": "NVE + better car damage (paid)",
+      "category": "owner-paid",
+      "mods": [
+        "nve",
+        "drivevnve",
+        "bettervehdeform"
+      ],
+      "description": "Cars crumple more realistically (HSjoaco33). Made for NaturalVision Enhanced, so it brings NVE; its handling file takes the place of Drive V for NVE's. Not from your videos: it came from the old Max pack."
+    },
+    {
       "id": "owner-cabs",
       "name": "Downtown Cab Co. taxis",
       "category": "owner-choices",
@@ -402,76 +413,23 @@
       ]
     },
     {
-      "id": "core-plus",
-      "name": "Leonida Plus",
-      "picture": "https://img.gta5-mods.com/q75/images/enable-all-interiors-wip/cc7c8c-EnableAllInterior.jpg",
-      "description": "Core plus the safe extras: Immersive Combat, the game's own online interiors (Enable All Interiors with LemonUI) and the Jason Duval House alpha.",
-      "base": [
-        "@profile:core-plus"
-      ],
-      "variants": [
-        {
-          "id": "performance",
-          "name": "Performance",
-          "description": "For cards without ray tracing, like a GTX 1060 / 1070 or RX 580: author-default densities, no extra car models, ray-tracing memory off in Resource Extensions."
-        },
-        {
-          "id": "balanced",
-          "name": "Balanced",
-          "description": "Livelier streets: 1.5x people and parked cars, 1.25x traffic (game build 1.0.1158.13 or newer), longer-lasting decals, a few more car models at once."
-        },
-        {
-          "id": "ultra",
-          "name": "Ultra",
-          "description": "RT-capable cards with 12 GB+ of video memory: 2x people and parked cars, 1.5x traffic (game build 1.0.1158.13 or newer), 5 extra MP cars at once, longest decals, low-priority props."
-        }
-      ],
-      "defaultVariant": "performance",
-      "categories": [
-        "graphics",
-        "world",
-        "driving",
-        "combat",
-        "life",
-        "characters",
-        "presentation"
-      ]
-    },
-    {
-      "id": "max-rtx50",
-      "name": "Leonida Max (RTX 50)",
-      "picture": "https://img.gta5-mods.com/q75/images/better-vehicle-deformation-for-nve/90c9ca-2.jpg",
-      "description": "Plus and Better Vehicle Deformation, for NVIDIA RTX 50-series GPUs.",
-      "base": [
-        "@profile:max-rtx50"
-      ],
-      "requires": {
-        "gpu": "rtx50"
-      },
-      "categories": [
-        "graphics",
-        "world",
-        "driving",
-        "combat",
-        "life",
-        "characters",
-        "presentation"
-      ]
-    },
-    {
       "id": "video-setup",
       "name": "Leonida Showcase (GTA VI)",
       "picture": "https://img.gta5-mods.com/q75/images/visualv/d1c5b5-new2.jpg",
-      "description": "Everything that brings the free game closest to GTA VI: Plus, GTA V Remastered, Map Updates, the walk-in Burger Shot / Up-n-Atom / 24/7 shops, street food, Benny's, ActionsV, the camera flinch, the dynamic first-person car camera and side jobs.",
+      "description": "Everything free that brings the game closest to GTA VI, including what Plus and Max had: GTA V Remastered, Map Updates, the walk-in shops, online and open-world interiors, street food, Benny's, ActionsV, camera flinch, first-person car camera, side jobs, vehicle fixes, fist fighting and weapon sounds.",
       "base": [
-        "@profile:video-setup"
+        "@profile:video-setup",
+        "openworldinteriors",
+        "chinosounds"
       ],
       "defaultAddons": [
         "roads",
         "first-person-car",
         "side-jobs",
         "loading-screens",
-        "phone-icons"
+        "phone-icons",
+        "vehicle-fixes",
+        "fist-fighting"
       ],
       "variants": [
         {
@@ -542,7 +500,8 @@
         "leonidamenu"
       ],
       "defaultAddons": [
-        "owner-gun-sounds"
+        "owner-gun-sounds",
+        "owner-laroads"
       ],
       "categories": [
         "owner-choices",
@@ -595,7 +554,7 @@
     {
       "id": "premium",
       "name": "Leonida Premium",
-      "description": "Only the paid mods from your videos, one per job: Lively World Expansion (world), ChromatiX (graphics) and the Jason + Lucia models, plus the tools they need. Buy each from its creator.",
+      "description": "The full game with the paid mods from your videos on top: everything in the owner's pick, with Lively World Expansion (instead of GTA V Remastered), ChromatiX graphics, the Jason + Lucia models and Los Angeles roads. Buy the paid ones from their creators.",
       "picture": "https://livelyworldexpansion.com/wp-content/uploads/2025/07/LWE_meta_image.png",
       "base": [
         "scripthookv",
@@ -603,14 +562,43 @@
         "directstoragefix",
         "openrpf",
         "resourceextensions",
+        "lemonui",
         "straighttostory",
+        "menyoo",
+        "nextgeneuphoria",
+        "combatcamera",
+        "hud-geckomacabre",
+        "hud-loadingscreens",
+        "drivev",
+        "trafficvfear",
+        "mapupdates",
+        "bennys",
+        "streetfood",
+        "cameraflinch",
+        "actionsv",
+        "burgershot",
+        "upnatom",
+        "elgin247",
+        "vinewood247",
+        "openworldinteriors",
+        "enableallinteriors",
+        "jasonhouse",
+        "dynamicfirstperson",
+        "qolvehicles",
+        "fooddelivery",
+        "rideshare",
+        "betterfistfighting",
+        "leonidamenu",
+        "chinosounds",
+        "laroads",
         "lwe",
         "chromatix",
-        "jasonlucia",
-        "leonidamenu"
+        "jasonlucia"
       ],
       "defaultAddons": [],
-      "categories": ["premium"],
+      "categories": [
+        "premium"
+      ],
       "defaultVariant": "ram16",
       "variants": [
         {

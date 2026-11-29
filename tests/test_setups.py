@@ -39,11 +39,11 @@ def test_choose_export_import_and_build(tmp_path, game, downloads):
     s = _session(tmp_path, game, downloads)
     SU.choose(s, "owner-16gb")
     c = s.pack_choice()
-    assert (c.pack, c.variant, tuple(c.addons)) == ("owner-pick", "ram16", ("owner-gun-sounds",))
+    assert (c.pack, c.variant, tuple(c.addons)) == ("owner-pick", "ram16", ("owner-gun-sounds", "owner-laroads"))
     assert SU.chosen(s) == "owner-16gb"
     shared = SU.export(s, "Mine")
     assert shared == {"kind": "leonida-setup", "schema": 1, "edition": "enhanced", "name": "Mine",
-                      "pack": "owner-pick", "variant": "ram16", "addons": ["owner-gun-sounds"]}
+                      "pack": "owner-pick", "variant": "ram16", "addons": ["owner-gun-sounds", "owner-laroads"]}
     s.choose_pack("core")
     assert SU.chosen(s) is None                                               # changed: not the setup any more
     SU.import_setup(s, shared)

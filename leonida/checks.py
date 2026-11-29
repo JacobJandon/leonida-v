@@ -22,6 +22,11 @@ class Finding:
     mod: str | None = None
 
 
+def default_key(hotkey: dict, selected: set[str]) -> str:
+    """A hotkeys.json entry's key, moved out of the way of another selected mod (``whenSelected``)."""
+    return next((v for mid, v in hotkey.get("whenSelected", {}).items() if mid in selected), hotkey["key"])
+
+
 def hotkey_map(manifest: Manifest, mods: list[Mod], overrides: dict[str, str] | None = None) -> dict[str, list[tuple[str, str]]]:
     """key -> [(mod id, action)] for the selected mods, after the user's overrides."""
     overrides = overrides or {}
@@ -30,7 +35,7 @@ def hotkey_map(manifest: Manifest, mods: list[Mod], overrides: dict[str, str] | 
     for k in manifest.hotkeys:
         if k["mod"] not in selected:
             continue
-        key = overrides.get(f"{k['mod']}/{k['action']}", k["key"])
+        key = overrides.get(f"{k['mod']}/{k['action']}", default_key(k, selected))
         out[key.upper()].append((k["mod"], k["action"]))
     return dict(out)
 

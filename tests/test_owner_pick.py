@@ -23,11 +23,11 @@ FROM_SOURCES = {
     # either/or and paid add-ons
     "libertysuspension", "libertydamage", "dlcpopgroups", "downtowncab", "fuelreloaded", "chinosounds",
     "nve", "drivevnve", "lwe", "jasonlucia",
-    "realityv", "laroads", "corefx",   # added by the owner on 2026-11-29 (choices, not from the videos)
+    "realityv", "laroads", "corefx", "bettervehdeform",   # added by the owner on 2026-11-29 (choices, not from the videos)
 }
 OUR_OWN_PICKS = {"visualv", "primerealismv", "maxedv", "aurav", "fh6roads", "ios26icons",
                  "allmpvehicles", "immersivecombat", "mapfixes", "bugstarfixes", "sourcemotion", "hud-fbicat", "hud",
-                 "mpjasonlucia", "bettervehdeform", "chromatix", "centralmods"}
+                 "mpjasonlucia", "chromatix", "centralmods"}
 
 
 def _every_addon(m):
@@ -46,7 +46,7 @@ def test_only_the_owners_sources_and_their_dependencies():
     base = {x.id for x in m.resolve_pack("owner-pick", addons=[])}
     assert base == DEPS | (FROM_SOURCES - {"libertysuspension", "libertydamage", "dlcpopgroups", "downtowncab",
                                            "fuelreloaded", "chinosounds", "nve", "drivevnve", "lwe", "jasonlucia",
-                                           "realityv", "laroads", "corefx"})
+                                           "realityv", "laroads", "corefx", "bettervehdeform"})
     every = {x.id for x in m.resolve_pack("owner-pick", addons=_every_addon(m))}
     assert every <= DEPS | FROM_SOURCES and not every & OUR_OWN_PICKS
     assert not any(x.is_paid for x in m.resolve_pack("owner-pick"))            # paid = add-ons you tick
@@ -85,12 +85,14 @@ def test_one_graphics_mod_corefx_gives_way():
         assert other in both and "corefx" not in both
 
 
-def test_premium_is_only_the_paid_mods_from_the_videos_one_per_job():
-    # owner's rule 2026-11-29: premium mods from the videos only, no alternatives, nothing that clashes
+def test_premium_is_the_full_game_with_the_paid_mods_one_per_job():
+    # merged 2026-11-29: the owner's pick plus the paid mods from the videos, no alternatives, nothing that clashes
     m = load_manifest()
     mods = m.for_build(OLD).resolve_pack("premium")
     assert {x.id for x in mods if x.is_paid} == {"lwe", "chromatix", "jasonlucia"}
-    assert {x.id for x in mods if not x.is_paid} <= DEPS and not any(m.addons_for("premium").values())
+    ours = {x.id for x in m.for_build(OLD).resolve_pack("owner-pick", addons=[])}
+    assert {x.id for x in mods if not x.is_paid} == (ours - {"gtavremastered"}) | {"chinosounds", "laroads"}
+    assert not any(m.addons_for("premium").values())
     for x in mods:
         assert sum(1 for y in mods if x.slot and y.slot == x.slot) <= 1, x.id
 

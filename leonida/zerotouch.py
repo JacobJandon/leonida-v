@@ -174,7 +174,8 @@ def _setting_proof(game: Path, mod_id: str, c: dict, unlocked: set[str]) -> Proo
     except Exception as exc:             # a file the mod wrote in another shape: say so, don't crash the check
         return Proof(mod_id, c, False, f"{file} can't be read ({exc})")
     if "equals" in c:
-        ok = S.same(have, c["equals"])
+        wants = c["equals"] if isinstance(c["equals"], list) else [c["equals"]]   # a list: any of them
+        ok = any(S.same(have, w) for w in wants)
         return Proof(mod_id, c, ok, "" if ok else f"{file}: {key} is {have!r}, not {c['equals']!r}")
     want = c["contains"] if isinstance(c["contains"], list) else [c["contains"]]
     text_have = (have or "").lower()

@@ -186,7 +186,9 @@ def test_modpacks_are_free_and_keep_the_profile_ids():
     # only as "Paid: buy to enable" add-ons (category owner-paid), which no other pack offers.
     for edition in ("enhanced", "legacy"):
         m = load_manifest(edition=edition)
-        assert {"core", "core-plus", "video-setup"} <= set(m.packs)
+        assert {"core", "video-setup"} <= set(m.packs)
+        # 1.0.7: Enhanced's Plus and Max are part of Showcase (an old choice carries over: session.MERGED_PACKS)
+        assert ("core-plus" in m.packs) == (edition == "legacy") and "max-rtx50" not in m.packs
         assert m.default_pack == "core"   # the owner's own choice (owner-pick) lives in their State
         for pid, pack in m.packs.items():
             assert pack.name.startswith("Leonida") and pack.picture.startswith("https://"), (edition, pid)

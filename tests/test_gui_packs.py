@@ -149,7 +149,7 @@ def test_pack_switch_from_the_radio_row_rolls_back(make_win, dialogs, monkeypatc
     page = win.pages[2]
     rolled = []
     monkeypatch.setattr("leonida.packs.rollback_mods", lambda sess, ui, ids: rolled.append(set(ids)) or [])
-    rb = next(b for b in page.group.buttons() if b.property("pid") == "core-plus")
+    rb = next(b for b in page.group.buttons() if b.property("pid") == "video-setup")
     rb.click()
     plus = {m.id for m in s.mods()}
     leaving = plus - set(s.base_manifest.pack_mod_ids("core"))
@@ -348,6 +348,6 @@ def test_restore_settings_failure_is_reported(make_win, dialogs, monkeypatch):
 def test_session_still_saves_the_pack_when_reopened(make_win):
     win = make_win()
     s = win.session
-    win.pages[2].switch("core-plus", ["interiors"], None)
+    win.pages[2].switch("video-setup", ["interiors"], None)
     again = Session(state=s.state)
-    assert again.pack_choice().pack == "core-plus" and again.chosen_addons() == ("interiors",)
+    assert again.pack_choice().pack == "video-setup" and again.chosen_addons() == ("interiors",)

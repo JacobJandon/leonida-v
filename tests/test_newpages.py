@@ -38,9 +38,18 @@ def wait_until(cond, timeout=10.0):
 
 
 # ------------------------------------------------------------------------------------------- modpacks
+def _lock(session, pid):
+    """A pack that needs an RTX 50 card (no Enhanced pack does since Max was merged, 1.0.7)."""
+    import dataclasses
+
+    for m in (session.base_manifest, session.manifest):
+        m.packs[pid] = dataclasses.replace(m.packs[pid], requires={"gpu": "rtx50"})
+
+
 def test_modpack_page_cards_and_choice(app, session):
+    _lock(session, "video-setup")
     page = NP.ModpackPage(session, gpus=["NVIDIA GeForce GTX 1070"])
-    profiles = session.manifest.profiles
+    profiles = session.base_manifest.packs
     assert list(page.cards) == list(profiles)
     default = session.manifest.default_profile
     assert page.selected == default and page.cards[default].property("selected") is True
@@ -63,15 +72,16 @@ def test_modpack_page_cards_and_choice(app, session):
     page.add_btn.click()
     page.next_btn.click()
     assert own == [1] and nxt == [1]
-    counts = {pid: len(session.manifest.resolve(pid, [], [], {})) for pid in profiles}
+    counts = {pid: len(session.manifest.resolve_pack(pid)) for pid in profiles}
     texts = [lab.text() for lab in page.cards[default].findChildren(W.Badge)]
     assert f"{counts[default]} mods" in texts
 
 
 def test_modpack_page_rtx50_unlocked_and_saved_profile(app, session):
-    session.config.profile = "core-plus"
+    _lock(session, "video-setup")
+    session.config.profile = "video-setup"
     page = NP.ModpackPage(session, gpus=["NVIDIA GeForce RTX 5080"])
-    assert page.selected == "core-plus"
+    assert page.selected == "video-setup"
     assert all(c.isEnabled() for c in page.cards.values())
     session.config.profile = "gone-profile"
     assert NP.ModpackPage(session).selected == next(iter(session.manifest.profiles))
